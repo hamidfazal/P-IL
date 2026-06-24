@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interstitial Lung Disease | Dr. Hamid Fazal's Clinical Pulmonology Series</title>
+    <style>
+        :root {
+            --primary-blue: #0f4c81;
+            --accent-blue: #1e88e5;
+            --light-blue: #e3f2fd;
+            --dark-text: #1a1a1a;
+            --light-text: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--dark-text);
+            background: #f8f9fa;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #0f4c81 0%, #1e88e5 100%);
+            color: white;
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://picsum.photos/id/1015/2000/1200') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .series-title {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .topic-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.1;
+        }
+        
+        .tagline {
+            font-size: 1.35rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.95;
+        }
+        
+        .author-card {
+            max-width: 900px;
+            margin: -60px auto 60px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(15, 76, 129, 0.15);
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .author-image {
+            width: 220px;
+            height: 220px;
+            background: url('https://i.ibb.co/YFQ2M7Jp/IMG-20230818-WA0013.jpg') center/cover;
+            flex-shrink: 0;
+        }
+        
+        .author-info {
+            padding: 32px;
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .author-name {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 4px;
+        }
+        
+        .credentials {
+            color: #555;
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+        
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0;
+        }
+        
+        .badge {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .author-quote {
+            font-style: italic;
+            color: #444;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 20px;
+            margin-top: 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            margin-bottom: 80px;
+        }
+        
+        h2 {
+            font-size: 2.1rem;
+            color: var(--primary-blue);
+            margin-bottom: 24px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-blue);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-size: 1.45rem;
+            color: #1e3a8a;
+            margin: 32px 0 16px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 28px;
+        }
+        
+        .highlight-box {
+            background: #f0f7ff;
+            border-left: 6px solid var(--accent-blue);
+            padding: 24px;
+            border-radius: 8px;
+            margin: 28px 0;
+        }
+        
+        .pearl-card {
+            background: linear-gradient(135deg, #f0f7ff, #e3f2fd);
+            border-radius: 12px;
+            padding: 24px;
+            border-left: 5px solid #1e88e5;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+        }
+        
+        th {
+            background: var(--primary-blue);
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f8fbff;
+        }
+        
+        .nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            padding: 16px 12px;
+            font-weight: 500;
+        }
+        
+        footer {
+            background: #0f4c81;
+            color: white;
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 12px;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(30, 136, 229, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .topic-title {
+                font-size: 2.4rem;
+            }
+            .author-card {
+                flex-direction: column;
+            }
+            .author-image {
+                width: 100%;
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="#" style="color: var(--primary-blue); font-weight: 700; text-decoration: none; font-size: 1.25rem;">Dr. Hamid Fazal</a>
+            <div>
+                <a href="#" class="nav-link">Series Home</a>
+                <a href="#" class="nav-link">Previous Topics</a>
+                <a href="#" class="nav-link">Next Topic</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="series-title">CLINICAL PULMONOLOGY &amp; RESPIRATORY MEDICINE SERIES</div>
+            <h1 class="topic-title">Interstitial Lung Disease</h1>
+            <p class="tagline">Understanding the fibrotic spectrum through clinical reasoning, high-resolution imaging, and multidisciplinary care</p>
+            <a href="#objectives" class="btn">Begin Learning</a>
+        </div>
+    </header>
+
+    <!-- Author Profile -->
+    <div class="container">
+        <div class="author-card">
+            <div class="author-image"></div>
+            <div class="author-info">
+                <div class="author-name">Dr. Hamid Fazal</div>
+                <div class="credentials">MBBS, MD, ECFMG Certified, PGD (Nutrition)</div>
+                
+                <div class="badges">
+                    <span class="badge">Internal Medicine</span>
+                    <span class="badge">Pulmonology</span>
+                    <span class="badge">Respiratory Medicine</span>
+                    <span class="badge">Critical Care Medicine</span>
+                    <span class="badge">Clinical Reasoning</span>
+                    <span class="badge">Medical Education</span>
+                    <span class="badge">CKD &amp; Dialysis Care</span>
+                    <span class="badge">Clinical Nutrition</span>
+                </div>
+                
+                <p><strong>Author Bio:</strong> Dr. Hamid Fazal is a physician with interests spanning Internal Medicine, Pulmonology, Critical Care Medicine, Neuropsychiatry, Community Mental Health, Cognitive Aging, Dementia, Chronic Kidney Disease, Dialysis Care, Clinical Nutrition, and Medical Education. His educational philosophy emphasizes bedside medicine, clinical reasoning, evidence-based practice, and compassionate patient-centered care.</p>
+                
+                <div class="author-quote">
+                    "Understanding respiratory medicine through clinical reasoning, evidence, and compassionate care."
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Learning Objectives -->
+        <section id="objectives">
+            <h2>Learning Objectives</h2>
+            <div class="card">
+                <p>After engaging with this module, you will be able to:</p>
+                <ul style="margin-left: 24px; margin-top: 16px; line-height: 1.8;">
+                    <li>Recognize the diverse clinical presentations of interstitial lung diseases and differentiate them at the bedside</li>
+                    <li>Interpret high-resolution CT (HRCT) patterns that guide diagnosis in ILD</li>
+                    <li>Apply a systematic clinical reasoning approach to patients with diffuse parenchymal lung disease</li>
+                    <li>Understand the indications, limitations, and risks of lung biopsy in ILD</li>
+                    <li>Develop evidence-based management plans including antifibrotic therapy for idiopathic pulmonary fibrosis</li>
+                    <li>Anticipate and manage complications such as acute exacerbations and pulmonary hypertension</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Clinical Introduction -->
+        <section>
+            <h2>Clinical Introduction</h2>
+            <div class="card">
+                <p>You are called to the outpatient clinic to see a 68-year-old retired schoolteacher with a 9-month history of progressive shortness of breath. He first noticed difficulty keeping up with his grandchildren during walks. Over the past few months, even climbing one flight of stairs has become challenging. He denies fever, productive cough, or chest pain but reports a persistent dry cough that worsens at night.</p>
+                <p class="highlight-box"><strong>Bedside Pearl:</strong> This insidious onset of exertional dyspnea and dry cough in an older adult without obvious cardiac disease should immediately raise suspicion for interstitial lung disease, particularly idiopathic pulmonary fibrosis (IPF) if clubbing and Velcro crackles are present on examination.</p>
+            </div>
+        </section>
+
+        <!-- Anatomy and Physiology -->
+        <section>
+            <h2>Anatomy and Physiology Review</h2>
+            <div class="card">
+                <p>The interstitium of the lung is the delicate tissue between the alveolar epithelium and the capillary endothelium. It provides structural support and facilitates gas exchange. In health, it is barely visible on imaging and contains minimal extracellular matrix.</p>
+                <p>In ILD, injury to the alveolar epithelial cells triggers aberrant wound healing. Fibroblasts proliferate and deposit excessive collagen, leading to thickening of the interstitium. This impairs gas diffusion, decreases lung compliance, and ultimately leads to restrictive physiology with reduced vital capacity and diffusion capacity.</p>
+                <p><strong>Clinically relevant physiology:</strong> Hypoxemia in ILD is primarily due to ventilation-perfusion mismatch and diffusion limitation, which worsens dramatically with exercise.</p>
+            </div>
+        </section>
+
+        <!-- Epidemiology -->
+        <section>
+            <h2>Epidemiology and Risk Factors</h2>
+            <div class="card">
+                <p>Idiopathic pulmonary fibrosis is the most common and severe form of ILD, with incidence increasing with age. Other important entities include sarcoidosis, hypersensitivity pneumonitis, connective tissue disease-associated ILD, and drug-induced lung disease.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Risk Factor</th>
+                            <th>Association</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Age &gt;60 years</td>
+                            <td>Strongly associated with IPF</td>
+                        </tr>
+                        <tr>
+                            <td>Cigarette smoking</td>
+                            <td>Major risk factor for IPF and RB-ILD</td>
+                        </tr>
+                        <tr>
+                            <td>Environmental exposures</td>
+                            <td>Hypersensitivity pneumonitis (birds, mold, farming)</td>
+                        </tr>
+                        <tr>
+                            <td>Connective tissue diseases</td>
+                            <td>RA, systemic sclerosis, Sjogren's, polymyositis</td>
+                        </tr>
+                        <tr>
+                            <td>Genetic factors</td>
+                            <td>MUC5B promoter polymorphism in IPF</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Pathophysiology -->
+        <section>
+            <h2>Pathophysiology</h2>
+            <div class="card">
+                <p>The current paradigm for IPF involves repeated micro-injuries to type II alveolar epithelial cells in genetically susceptible individuals. This leads to activation of TGF-β, recruitment of fibroblasts, and formation of fibroblastic foci. The result is irreversible scarring and architectural distortion, typically with a usual interstitial pneumonia (UIP) pattern.</p>
+                <p>In contrast, hypersensitivity pneumonitis involves immune-mediated inflammation triggered by repeated antigen exposure, while sarcoidosis features non-caseating granulomas.</p>
+            </div>
+        </section>
+
+        <!-- Clinical Presentation -->
+        <section>
+            <h2>Clinical Presentation</h2>
+            <div class="card">
+                <h3>History</h3>
+                <p>Patients typically report insidious onset of exertional dyspnea over months to years. A dry, non-productive cough is common. Ask specifically about occupational exposures, hobbies (birds, woodworking, farming), medications, radiation history, and symptoms of connective tissue disease (joint pain, Raynaud's, rash, muscle weakness).</p>
+                
+                <h3>Physical Examination</h3>
+                <p>Look for fine, Velcro-like inspiratory crackles at the lung bases (highly suggestive of fibrotic ILD). Digital clubbing is present in up to 50% of IPF cases. In advanced disease, signs of pulmonary hypertension and right heart failure may appear (loud P2, raised JVP, edema).</p>
+            </div>
+        </section>
+
+        <!-- Clinical Reasoning -->
+        <section>
+            <h2>Clinical Reasoning in ILD</h2>
+            <div class="highlight-box">
+                <p><strong>How experienced pulmonologists think:</strong></p>
+                <p>When seeing a patient with interstitial changes, first ask: Is this acute or chronic? Is there an identifiable cause (connective tissue disease, hypersensitivity, drugs)? What is the HRCT pattern — UIP, NSIP, organizing pneumonia, or something else? Does the patient need a biopsy or can we diagnose based on clinical-radiologic correlation?</p>
+            </div>
+        </section>
+
+        <!-- Differential Diagnosis -->
+        <section>
+            <h2>Differential Diagnosis</h2>
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Condition</th>
+                            <th>Key Distinguishing Features</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Idiopathic Pulmonary Fibrosis (UIP)</td>
+                            <td>Basal, subpleural reticular opacities, honeycombing, minimal ground glass</td>
+                        </tr>
+                        <tr>
+                            <td>NSIP</td>
+                            <td>More ground glass, symmetric, often CTD-associated</td>
+                        </tr>
+                        <tr>
+                            <td>Hypersensitivity Pneumonitis</td>
+                            <td>Upper lobe predominant, mosaic attenuation, centrilobular nodules</td>
+                        </tr>
+                        <tr>
+                            <td>Sarcoidosis</td>
+                            <td>Hilar lymphadenopathy, perilymphatic nodules</td>
+                        </tr>
+                        <tr>
+                            <td>Heart Failure</td>
+                            <td>Kerley B lines, cardiomegaly, pleural effusions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Diagnostic Approach -->
+        <section>
+            <h2>Diagnostic Approach</h2>
+            <div class="card">
+                <h3>Key Investigations</h3>
+                <p><strong>High-Resolution CT (HRCT):</strong> The cornerstone. Perform without contrast in supine and prone positions if needed to differentiate dependent atelectasis.</p>
+                <p><strong>Pulmonary Function Tests:</strong> Restrictive pattern with reduced DLCO.</p>
+                <p><strong>Autoimmune serologies:</strong> ANA, RF, anti-CCP, anti-Scl-70, etc., especially in younger patients or those with suggestive symptoms.</p>
+                <p><strong>Bronchoalveolar lavage (BAL) and biopsy:</strong> Reserved for atypical cases.</p>
+            </div>
+        </section>
+
+        <!-- Severity Assessment -->
+        <section>
+            <h2>Severity Assessment and Risk Stratification</h2>
+            <div class="card">
+                <p>The GAP index (Gender, Age, Physiology) is commonly used for IPF prognosis. Serial decline in FVC ≥10% or DLCO ≥15% over 6-12 months indicates disease progression and worse prognosis.</p>
+            </div>
+        </section>
+
+        <!-- Management -->
+        <section>
+            <h2>Management Approach</h2>
+            <div class="card">
+                <h3>General Measures</h3>
+                <p>Oxygen therapy to maintain SpO₂ ≥88-90%. Pulmonary rehabilitation. Vaccinations (influenza, pneumococcal, COVID-19). Smoking cessation. GERD management (common comorbidity in IPF).</p>
+                
+                <h3>Pharmacologic Therapy</h3>
+                <p>For IPF: Antifibrotics — nintedanib or pirfenidone — have been shown to slow decline in lung function. Corticosteroids and immunosuppressants are generally avoided in IPF and may increase mortality.</p>
+                
+                <h3>Acute Exacerbations</h3>
+                <p>High-dose corticosteroids, broad-spectrum antibiotics, supportive care in ICU if needed. Prognosis is guarded.</p>
+            </div>
+        </section>
+
+        <!-- Clinical Pearls -->
+        <section>
+            <h2>Clinical Pearls</h2>
+            <div class="pearl-card">
+                <p><strong>Pearl 1:</strong> Velcro crackles that do not clear with coughing are highly specific for fibrotic ILD.</p>
+            </div>
+            <div class="pearl-card">
+                <p><strong>Pearl 2:</strong> Never start steroids in suspected IPF without multidisciplinary discussion — they may harm.</p>
+            </div>
+            <div class="pearl-card">
+                <p><strong>Pearl 3:</strong> Prone HRCT helps distinguish true fibrosis from dependent atelectasis.</p>
+            </div>
+        </section>
+
+        <!-- Algorithm -->
+        <section>
+            <h2>Stepwise Clinical Approach</h2>
+            <div class="card">
+                <ol style="line-height: 2.0; padding-left: 20px;">
+                    <li>Suspect ILD in patient with progressive dyspnea + crackles</li>
+                    <li>Obtain detailed exposure and medication history</li>
+                    <li>Perform PFTs and HRCT chest</li>
+                    <li>Multidisciplinary discussion (pulmonologist, radiologist, pathologist)</li>
+                    <li>Consider serologies and echocardiogram</li>
+                    <li>Decide on need for biopsy (cryobiopsy vs surgical)</li>
+                    <li>Initiate antifibrotics in progressive fibrotic ILD</li>
+                    <li>Refer for lung transplant evaluation in eligible patients</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Take Home Messages -->
+        <section>
+            <h2>Take-Home Messages</h2>
+            <div class="card" style="background: linear-gradient(135deg, #e3f2fd, #bbdefb);">
+                <ul style="line-height: 1.9;">
+                    <li>ILD requires a multidisciplinary approach — never diagnose in isolation.</li>
+                    <li>HRCT pattern recognition is more important than ever in the era of antifibrotics.</li>
+                    <li>Early referral to a specialized ILD center improves outcomes.</li>
+                    <li>Focus on symptom palliation and quality of life even when disease is advanced.</li>
+                    <li>Acute exacerbations carry high mortality — treat aggressively but realistically.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- References -->
+        <section>
+            <h2>References &amp; Further Reading</h2>
+            <div class="card">
+                <ul style="line-height: 1.8;">
+                    <li>Raghu G, et al. Idiopathic Pulmonary Fibrosis (an update) and Progressive Pulmonary Fibrosis in Adults: An Official ATS/ERS/JRS/ALAT Clinical Practice Guideline. Am J Respir Crit Care Med. 2022.</li>
+                    <li>King TE Jr, et al. A Phase 3 Trial of Pirfenidone in Patients with Idiopathic Pulmonary Fibrosis (ASCEND). NEJM. 2014.</li>
+                    <li>Richeldi L, et al. Efficacy and Safety of Nintedanib in Idiopathic Pulmonary Fibrosis. NEJM. 2014.</li>
+                    <li>ATS/ERS guidelines on diagnosis of hypersensitivity pneumonitis (2020).</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p style="font-size: 1.35rem; margin-bottom: 12px;">Dr. Hamid Fazal's Clinical Pulmonology &amp; Respiratory Medicine Series</p>
+        <p>Bridging clinical reasoning with compassionate, evidence-based care • Updated June 2026</p>
+        <p style="margin-top: 40px; opacity: 0.7; font-size: 0.95rem;">For educational purposes • Always correlate with latest guidelines and individual patient context</p>
+    </footer>
+
+    <script>
+        // Simple smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Add subtle animation to cards on scroll
+        function handleScroll() {
+            const cards = document.querySelectorAll('.card, .pearl-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.85) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', handleScroll);
+    </script>
+</body>
+</html>
